@@ -117,6 +117,21 @@ python eval/run_eval.py --live --base-url http://127.0.0.1:8000/api/v1 --runs 3 
 
 已验证的本地闭环（接口级，captain 实测）：`POST /jds` 201（真 key）→ `POST /matches` 201（96.5 / 51.6，11 条证据全 verified）→ `GET /matches/{id}` 200 → `GET /applications` 200；无 key 时用 `seed_demo.py` 的 fixture JD 也能 201。
 
+## 3.5 在线 Demo（mock 模式部署，零配置）
+
+> 线上演示**刻意使用 mock 数据源**：页面可完整点通，但不接后端、不消耗模型额度、不需要数据库。
+
+Vercel 零配置即可部署（`NEXT_PUBLIC_API_MODE` 缺省即 `mock`）：
+
+1. 先把本仓库推到 GitHub（仓库根 = `jobfit/`）
+2. Vercel → Import Project → 选该仓库 → **Root Directory 设为 `web`** → Framework 自动识别 Next.js
+3. 环境变量：**一个都不用填**（如需显式声明，填 `NEXT_PUBLIC_API_MODE=mock`）
+4. Deploy → 得到 `https://<project>.vercel.app`
+
+页面顶部会显示 mock 横幅：「数据来自 `lib/mock/` 的契约 fixtures，不是真实模型输出」——这是有意为之，避免把示例当真实抽取结果。
+
+要接真后端，见 [`docs/deploy.md`](./docs/deploy.md)（Vercel + Railway/Fly，含 CORS 顺序与 SQLite 持久化的坑）。
+
 ## 4. 目录
 
 ```
