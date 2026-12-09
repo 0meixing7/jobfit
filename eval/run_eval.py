@@ -828,9 +828,32 @@ def range_pct(values):
     return span / mean * 100.0
 
 
+def _dim_claimable(out, dim) -> bool:
+    """该分项在本次打分里是否「有东西可引」。
+
+    没有可引条目的分项不要求证据——否则「JD 本来就没写硬性要求」会被算成缺口。
+    与后端 R-HARD-3（unknown 免证据）同一口径。
+    """
+
+    raw = ((out.get("subscores") or {}).get(dim) or {}).get("raw") or {}
+    if dim == "bonus":
+        return int(raw.get("total_bonus_items", 0) or 0) > 0
+    if dim == "hard_requirements":
+        return sum(int(raw.get(k, 0) or 0) for k in ("pass", "unknown", "fail")) > 0
+    if dim == "skills":
+        return (
+            int(raw.get("must_total", 0) or 0) + int(raw.get("nice_total", 0) or 0)
+        ) > 0
+    if dim == "keywords":
+        return int(raw.get("weighted_total", 0) or 0) > 0
+    return True
+
+
 def audit_evidence(records, dataset):
     checked = 0
     hallucinated = 0
+    samples = []
+    skipped_dims = 0
     coverage_gaps = 0
     gap_rows = []
     for pid in sorted(records):
@@ -844,9 +867,14 @@ def audit_evidence(records, dataset):
                 rq = norm_text(ev.get("resume_quote"))
                 dim = ev.get("dimension")
                 seen.add(dim)
+                # R-HARD-3：硬性要求为 unknown 时，简历侧允许没有引文
+                allows_empty_resume = (
+                    dim == "hard_requirements"
+                    and "unknown" in str(ev.get("claim") or "").lower()
+                )
                 if len(jq) < 6 or jq not in ds["jd_text"]:
                     ok = False
-                if len(rq) < 6 or rq not in ds["resume_text"]:
+                if (not allows_empty_resume) and (len(rq) < 6 or rq not in ds["resume_text"]):
                     ok = False
                 jd_span = ev.get("jd_span")
                 if ok and isinstance(jd_span, list) and len(jd_span) == 2:
@@ -858,12 +886,19 @@ def audit_evidence(records, dataset):
                         ok = False
                 if not ok:
                     hallucinated += 1
-            bonus_raw = (out["subscores"].get("bonus", {}).get("raw") or {})
-            bonus_total = int(bonus_raw.get("total_bonus_items", 0) or 0)
+                    if len(samples) < 10:
+                        samples.append({
+                            "pair": pid,
+                            "dimension": dim,
+                            "claim": str(ev.get("claim") or "")[:80],
+                            "jd_quote": jq[:60],
+                            "resume_quote": rq[:60],
+                        })
             for dim in DIMENSIONS:
                 if dim in seen:
                     continue
-                if dim == "bonus" and bonus_total == 0:
+                if not _dim_claimable(out, dim):
+                    skipped_dims += 1
                     continue
                 coverage_gaps += 1
                 gap_rows.append("%s/%s" % (pid, dim))
@@ -874,6 +909,8 @@ def audit_evidence(records, dataset):
         "hallucination_rate": round(rate, 4),
         "coverage_gaps": coverage_gaps,
         "gap_rows": gap_rows,
+        "hallucinated_samples": samples,
+        "skipped_dims": skipped_dims,
     }
 
 
