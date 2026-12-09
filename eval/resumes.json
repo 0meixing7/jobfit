@@ -1,0 +1,258 @@
+{
+  "schema_version": "eval-resumes-v1",
+  "created_at": "2026-12-08",
+  "note": "评测用简历画像。raw_text = raw_text_lines 以 \\n 连接；annotations.jsonl 里的 resume_quote 必须是 raw_text 的逐字子串。r1 来自工作区真实简历（技术栈清单.md 的自述技术事实），r2-r6 为去标识化合成画像（只保留岗位族与技术事实，不含任何真实个人信息）。",
+  "resumes": [
+    {
+      "resume_id": "r1",
+      "label": "R1 · AI Agent 应用开发（应届/实习，本科，1.2 年折算）",
+      "provenance": "workspace_resume: /技术栈清单.md（梅兴简历技术事实，已去标识化）",
+      "years_experience": 1.2,
+      "years_note": "2024.06-2025.02 实习 8 个月 ×0.5 = 4 个月；2025.03-2025.12 全职 9 个月 ×1.0；合计 13 个月 ≈ 1.1-1.2 年（rubric R-EXP-1）",
+      "highest_education": "bachelor",
+      "primary_domain": "ai_agent_engineering",
+      "skills": [
+        "Python", "LangGraph", "LangChain", "RAG", "prompt 工程",
+        "Streamlit", "SQLite", "SQL（基础多表查询）", "评测脚本", "HITL 人工审批"
+      ],
+      "explicit_gaps": [
+        "Java / Spring", "React / Next.js", "Kubernetes", "Flink / 数仓",
+        "PyTorch 微调", "推荐召回排序", "线上高并发后端服务", "产品经理经历"
+      ],
+      "raw_text_lines": [
+        "梅兴（去标识化画像：本人简历，仅保留技术事实）",
+        "求职意向：AI Agent 开发工程师（实习 / 应届）｜本科 · 2025 届 · 南京",
+        "",
+        "教育",
+        "三江学院 · 本科 · 2021.09 - 2025.06",
+        "",
+        "实习",
+        "2024.06 - 2025.02 某电商 SaaS 公司 · 算法应用开发实习生",
+        "- 搭建 text2sql Agent：自然语言 → SQL → 执行 → 图表，面向 12 张表的电商库",
+        "- 用 Streamlit 做单页界面，配 CLI 与评测脚本",
+        "",
+        "项目",
+        "2025.03 - 至今 个人项目 unified_agent",
+        "- LangGraph 分支图（路由 / 闲聊 / ReAct 工具循环 / 人工审批）",
+        "- 落盘状态与长期记忆生命周期，幂等主动触发，风险分级审批",
+        "",
+        "项目",
+        "2025.03 - 至今 个人项目 text2sql_agent",
+        "- LangGraph 单链路（7 节点 + 1 个条件边回环）",
+        "- schema 检索 + 三层只读安全 + 执行准确率评测",
+        "",
+        "技能",
+        "- Python 3.10+（类型注解、TypedDict 管状态）",
+        "- LangGraph / LangChain：StateGraph、条件边、Checkpointer",
+        "- RAG：向量检索 schema 索引（OpenAIEmbeddings / DashScopeEmbeddings）",
+        "- prompt 工程、JSON 输出硬约束、temperature=0 确定性生成",
+        "- Streamlit、SQLite、DashScope OpenAI 兼容端点",
+        "- SQL：可写多表查询与聚合；未做窗口函数与数仓建模",
+        "",
+        "明确未使用",
+        "- 未使用 Java / Spring、React / Next.js、Kubernetes、Flink 与 PyTorch 微调"
+      ]
+    },
+    {
+      "resume_id": "r2",
+      "label": "R2 · Java 后端（4.5 年，本科，微服务/中间件）",
+      "provenance": "synthetic_profile: 去标识化合成画像，源自 Java 后端岗位族常见技术栈",
+      "years_experience": 4.5,
+      "years_note": "2021.07-2023.08（25 个月）+ 2023.09-2025.12（27 个月）= 52 个月 ≈ 4.3-4.5 年（rubric R-EXP-1）",
+      "highest_education": "bachelor",
+      "primary_domain": "backend_platform",
+      "skills": [
+        "Java", "Spring Boot", "Spring Cloud（Nacos/Sentinel/Gateway/OpenFeign）",
+        "MyBatis-Plus", "MySQL", "Redis", "RocketMQ", "JVM 调优", "Docker", "K8s 基础"
+      ],
+      "explicit_gaps": [
+        "Python 生产经验", "AI / 大模型项目", "前端 React/TS", "K8s 集群治理",
+        "云平台 IaC（Terraform）", "自动化测试脚本", "推荐算法", "产品经历"
+      ],
+      "raw_text_lines": [
+        "李工（去标识化画像）",
+        "求职意向：Java 后端开发工程师 / 高级 Java 工程师｜本科 · 4.5 年经验",
+        "",
+        "工作经历",
+        "2021.07 - 2023.08 某支付科技公司 · Java 后端工程师",
+        "- 基于 Spring Boot + MyBatis 搭建对账服务，日均 200 万笔",
+        "- 用 Spring Cloud（Nacos / Sentinel / Gateway / OpenFeign）拆分 6 个微服务",
+        "- MySQL 分库分表与索引优化，慢查询从 1.2s 降到 80ms",
+        "",
+        "2023.09 - 至今 某产业互联网公司 · 高级 Java 工程师",
+        "- Redis 缓存穿透/击穿治理，分布式锁（Redisson）落地",
+        "- RocketMQ 削峰，订单履约链路重构",
+        "- Docker 打包 + K8s 基础运维（改过 Deployment，未做集群治理）",
+        "",
+        "技能",
+        "Java、Spring Boot、Spring Cloud、MyBatis-Plus、MySQL、Redis、RocketMQ、JVM 调优、Linux",
+        "",
+        "明确未使用",
+        "- 无 Python 生产经验；无 AI/大模型项目；无 React/TypeScript",
+        "- 未使用 Terraform 等 IaC 工具，未负责过 K8s 集群治理",
+        "",
+        "教育",
+        "某大学 · 本科 · 软件工程 · 2017.09 - 2021.06"
+      ]
+    },
+    {
+      "resume_id": "r3",
+      "label": "R3 · 数据分析（6 年，硕士，指标体系/BI/因果推断）",
+      "provenance": "synthetic_profile: 去标识化合成画像，源自数据分析岗位族常见技能组合",
+      "years_experience": 6.0,
+      "years_note": "2019.07-2022.03（32 个月）+ 2022.04-2025.12（45 个月）= 77 个月 ≈ 6.4 年（rubric R-EXP-1，按 6 年计）",
+      "highest_education": "master",
+      "primary_domain": "data_analysis",
+      "skills": [
+        "SQL（多表关联/窗口函数/条件聚合）", "Python / Pandas", "Hive", "Tableau",
+        "指标体系与埋点", "A/B 实验", "因果推断（DID/PSM）", "数据建模评审"
+      ],
+      "explicit_gaps": [
+        "Java / 后端开发", "Flink / Doris / ClickHouse 实时数仓", "产品经理经历",
+        "前端开发", "DevOps / K8s", "推荐算法"
+      ],
+      "raw_text_lines": [
+        "王工（去标识化画像）",
+        "求职意向：数据分析师 / 资深数据分析师｜硕士 · 6 年经验｜北京",
+        "",
+        "工作经历",
+        "2019.07 - 2022.03 某出行平台 · 数据分析师",
+        "- 用 SQL 做多表关联、窗口函数与条件聚合，产出城市供需日报",
+        "- 搭建指标体系（订单、履约、留存），制定埋点方案与数据口径",
+        "- A/B 实验设计与显著性检验，推动补贴策略迭代",
+        "",
+        "2022.04 - 至今 某零售集团 · 资深数据分析师",
+        "- Python / Pandas 做用户分层与复购预测，Tableau 看板覆盖 40+ 门店",
+        "- 用 Hive 取数，参与维度建模与数仓分层评审",
+        "- 因果推断（DID / 倾向得分匹配）评估门店改造效果",
+        "",
+        "技能",
+        "SQL（窗口函数、多表关联）、Python / Pandas、Hive、Tableau、指标体系与埋点、A/B 测试、因果推断",
+        "",
+        "明确未使用",
+        "- 未做过 Flink / Doris / ClickHouse 实时数仓",
+        "- 无 Java / Spring 后端开发经验",
+        "- 无互联网产品经理经历，未负责过数据产品从 0 到 1 建设",
+        "",
+        "教育",
+        "某大学 · 硕士 · 统计学 · 2016.09 - 2019.06"
+      ]
+    },
+    {
+      "resume_id": "r4",
+      "label": "R4 · 前端（2.5 年，本科，React/Next.js/TS）",
+      "provenance": "synthetic_profile: 去标识化合成画像，源自前端岗位族常见技术栈",
+      "years_experience": 2.5,
+      "years_note": "2023.03-2025.12 = 33 个月 ≈ 2.7 年，按 2.5 年保守计",
+      "highest_education": "bachelor",
+      "primary_domain": "frontend",
+      "skills": [
+        "React", "TypeScript", "JavaScript", "Next.js", "Vite", "Jest",
+        "HTML5 / CSS3", "性能优化（LCP）", "Git", "Hybrid App 了解"
+      ],
+      "explicit_gaps": [
+        "Python 后端", "Java / Spring", "算法 / 大模型", "数据分析", "SRE / K8s", "产品经理经历"
+      ],
+      "raw_text_lines": [
+        "赵工（去标识化画像）",
+        "求职意向：前端开发工程师｜本科 · 2.5 年经验｜杭州",
+        "",
+        "工作经历",
+        "2023.03 - 至今 某 SaaS 公司 · 前端工程师",
+        "- React 18 + TypeScript 开发企业后台，组件库 40+ 组件",
+        "- Next.js 做过官网 SSR 与 ISR，首屏 LCP 从 3.4s 降到 1.6s",
+        "- Jest + Testing Library 写单测，覆盖率从 21% 提到 63%",
+        "- Vite 构建优化，产物体积减少 38%",
+        "",
+        "技能",
+        "React、TypeScript、JavaScript（ES6+）、Next.js、Vite、Jest、HTML5 / CSS3、Git",
+        "了解 Hybrid App 与 WebView 调试",
+        "",
+        "明确未使用",
+        "- 无 Python 后端、无算法/大模型经验",
+        "- 未做过数据仓库 / 数据分析岗",
+        "",
+        "教育",
+        "某大学 · 本科 · 软件工程 · 2019.09 - 2023.06"
+      ]
+    },
+    {
+      "resume_id": "r5",
+      "label": "R5 · 大模型算法（4.5 年，硕士，RAG/微调/推荐召回）",
+      "provenance": "synthetic_profile: 去标识化合成画像，源自大模型算法岗位族常见项目组合",
+      "years_experience": 4.5,
+      "years_note": "2021.07-2023.05（23 个月）+ 2023.06-2025.12（31 个月）= 54 个月 ≈ 4.5 年",
+      "highest_education": "master",
+      "primary_domain": "algorithm_nlp",
+      "skills": [
+        "Python", "PyTorch", "Transformer", "LoRA / QLoRA 微调", "RAG",
+        "向量检索", "vLLM 推理部署", "推荐召回与排序", "Agent 评估集"
+      ],
+      "explicit_gaps": [
+        "Java / Spring", "数仓 Flink", "前端", "数据分析 BI 看板", "产品经历", "SRE / IaC"
+      ],
+      "raw_text_lines": [
+        "陈工（去标识化画像）",
+        "求职意向：大模型算法工程师 / 推荐算法工程师｜硕士 · 4.5 年经验｜北京",
+        "",
+        "工作经历",
+        "2021.07 - 2023.05 某搜索公司 · 算法工程师（召回与排序）",
+        "- 负责商品召回通道迭代：向量召回、生成式召回，线上 CTR +4.2%",
+        "- 排序侧用深度模型（DIN / 双塔）做粗排精排",
+        "",
+        "2023.06 - 至今 某 AI 公司 · 大模型算法工程师",
+        "- RAG 系统优化：切片策略、混合检索、重排模型，问答准确率 +11pt",
+        "- LoRA / QLoRA 微调 7B 模型，vLLM 推理部署，P99 延迟 1.8s",
+        "- 搭建 Agent 评估集（1200 条），做提示词迭代与回归",
+        "",
+        "技能",
+        "Python、PyTorch、Transformer、LoRA / QLoRA、RAG、向量检索、vLLM、推荐召回与排序",
+        "",
+        "明确未使用",
+        "- 无 Java / Spring、无数仓 Flink、无前端",
+        "- 未做过数据分析 BI 看板与业务指标体系",
+        "",
+        "教育",
+        "某大学 · 硕士 · 计算机科学与技术 · 2018.09 - 2021.06"
+      ]
+    },
+    {
+      "resume_id": "r6",
+      "label": "R6 · 商务运营（2.5 年，本科，能源贸易，SQL 基础）",
+      "provenance": "synthetic_profile: 去标识化合成画像，源自商务运营岗位族常见背景",
+      "years_experience": 2.5,
+      "years_note": "2023.07-2025.12 = 30 个月 ≈ 2.5 年",
+      "highest_education": "bachelor",
+      "primary_domain": "business_ops",
+      "skills": [
+        "Excel（透视表/VLOOKUP/图表）", "台账与报表", "数据统计", "合同与订单跟进",
+        "供应商比价", "LNG / 能源行业经验", "SQL 基础 select/join"
+      ],
+      "explicit_gaps": [
+        "SQL 窗口函数", "Python / Pandas", "BI 工具", "Java / Python 后端",
+        "前端", "算法 / 大模型", "K8s / SRE"
+      ],
+      "raw_text_lines": [
+        "孙工（去标识化画像）",
+        "求职意向：商务运营 / 商务专员 / 数据运营｜本科 · 2.5 年经验｜南京",
+        "",
+        "工作经历",
+        "2023.07 - 至今 某能源贸易公司 · 商务运营专员",
+        "- 用 Excel 透视表与函数做月度台账、价格对比与报表，覆盖 12 家供应商",
+        "- 维护合同与订单台账，跟进 LNG 采购与物流对账",
+        "- 参与供应商比价与商务谈判准备，输出周报",
+        "",
+        "技能",
+        "Excel（透视表、VLOOKUP、图表）、数据统计与报表、台账管理、沟通协调",
+        "SQL 仅会基础 select / join，未写过窗口函数",
+        "",
+        "明确未使用",
+        "- 无编程项目经验；无数据分析建模经验",
+        "- 未使用 Tableau / Power BI 等 BI 工具",
+        "",
+        "教育",
+        "某大学 · 本科 · 国际经济与贸易 · 2019.09 - 2023.06"
+      ]
+    }
+  ]
+}

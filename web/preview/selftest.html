@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JobFit · domain.js 零依赖自检</title>
+    <style>
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+        margin: 0 auto;
+        padding: 24px 16px;
+        max-width: 760px;
+        line-height: 1.6;
+        color: #1f2329;
+      }
+      h1 { font-size: 20px; }
+      code { background: #f4f5f7; border-radius: 6px; padding: 1px 6px; }
+      ul { padding-left: 0; list-style: none; }
+      li { padding: 6px 0; border-bottom: 1px solid #e3e6eb; }
+      .ok { color: #12805c; font-weight: 600; }
+      .fail { color: #b42318; font-weight: 600; }
+      .muted { color: #6b7280; font-size: 13px; }
+    </style>
+  </head>
+  <body>
+    <h1>JobFit · <code>lib/domain.js</code> 零依赖自检</h1>
+    <p class="muted">
+      与页面共用同一份逻辑（阈值/封顶、状态机、证据审计、gaps 排序、导入校验）。
+      需要 HTTP 起来（ES module 在 <code>file://</code> 下会被 CORS 拦）：
+      <code>npx serve jobfit/web</code> 或 <code>python -m http.server</code> 后打开本页。
+    </p>
+    <p id="summary" class="muted">运行中…</p>
+    <ul id="results"></ul>
+
+    <script type="module">
+      import * as d from '../lib/domain.js';
+
+      const checks = [];
+      const expect = (name, actual, wanted) => {
+        const ok = JSON.stringify(actual) === JSON.stringify(wanted);
+        checks.push({ name, ok, detail: `${JSON.stringify(actual)} ${ok ? '==' : '!='} ${JSON.stringify(wanted)}` });
+      };
+
+      // rubric §3 阈值
+      expect('verdictOf(85.1) = match', d.verdictOf(85.1), 'match');
+      expect('verdictOf(75) = match', d.verdictOf(75), 'match');
+      expect('verdictOf(55) = partial', d.verdictOf(55), 'partial');
+      expect('verdictOf(54.9) = mismatch', d.verdictOf(54.9), 'mismatch');
+
+      // 契约 §5.1：Σ weight×score
+      const subs = {
+        skills: { weight: 0.35, score: 80.8 },
+        experience: { weight: 0.25, score: 84.0 },
+        keywords: { weight: 0.15, score: 88.9 },
+        hard_requirements: { weight: 0.2, score: 100.0 },
+        bonus: { weight: 0.05, score: 50.0 },
+      };
+      expect('recomputeTotal(契约示例) = 85.1', d.recomputeTotal(subs).total, 85.1);
+      expect('权重和 = 1.00', d.recomputeTotal(subs).verified, true);
+
+      // 契约 §1.7 状态机
+      expect('allowedTransitions(todo) = [applied, ghosted, rejected]', d.allowedTransitions('todo'), [
+        'applied',
+        'ghosted',
+        'rejected',
+      ]);
+      expect('allowedTransitions(offer) = []', d.allowedTransitions('offer'), []);
+      expect('canTransition(applied → interview) = true', d.canTransition('applied', 'interview'), true);
+      expect('canTransition(offer → interview) = false', d.canTransition('offer', 'interview'), false);
+
+      // gaps：blocker 置顶（§6.3）
+      const gaps = [
+        { item: 'low', severity: 'low' },
+        { item: 'blocker', severity: 'blocker' },
+        { item: 'high', severity: 'high' },
+      ];
+      expect('sortGaps 置顶 blocker', d.sortGaps(gaps).map((g) => g.item), ['blocker', 'high', 'low']);
+      expect('hasBlockerGap = true', d.hasBlockerGap(gaps), true);
+
+      // 证据审计（§5.4 / §6.2）
+      const evidence = [
+        { id: 'a', dimension: 'skills', jd_quote: 'x'.repeat(6), resume_quote: 'y'.repeat(6), verified: true },
+        { id: 'b', dimension: 'experience', jd_quote: 'x'.repeat(6), resume_quote: 'y'.repeat(6), verified: false },
+      ];
+      expect('evidenceForDimension(skills) 命中 1 条', d.evidenceForDimension(evidence, 'skills').length, 1);
+      const audit = d.evidenceAudit(evidence, { evidence_complete: true, dimensions_without_evidence: [] });
+      expect('有未通过校验 → complete=false', audit.complete, false);
+      expect('unverifiedCount = 1', audit.unverifiedCount, 1);
+
+      // 导入校验（§3.3）
+      expect('空原文被拦', d.validateJdInput({ raw_text: '' }).code, 'VALIDATION_ERROR');
+      expect('39 字符被拦', d.validateJdInput({ raw_text: 'x'.repeat(39) }).ok, false);
+      expect('40 字符通过', d.validateJdInput({ raw_text: 'x'.repeat(40) }).ok, true);
+      expect('超 20000 字符 → PAYLOAD_TOO_LARGE', d.validateJdInput({ raw_text: 'x'.repeat(20001) }).code, 'PAYLOAD_TOO_LARGE');
+      expect('非 http 链接被拦', d.validateJdInput({ raw_text: 'x'.repeat(40), source_url: 'ftp://a' }).ok, false);
+
+      // 看板列（§6.4：列头计数优先用 counts_by_status）
+      const items = [{ status: 'todo' }, { status: 'todo' }, { status: 'applied' }];
+      const columns = d.boardColumns(items, { todo: 9, applied: 1, interview: 0, offer: 0, rejected: 0, ghosted: 0 });
+      expect('boardColumns 列数 = 6', columns.length, 6);
+      expect('todo 计数取 counts_by_status = 9', columns[0].count, 9);
+      expect('todo 卡数 = 2', columns[0].items.length, 2);
+
+      // 展示辅助
+      expect('formatScore(85) = "85"', d.formatScore(85), '85');
+      expect('formatScore(80.44) = "80.4"', d.formatScore(80.44), '80.4');
+      expect('yearsLabel(3, null) = "3 年以上"', d.yearsLabel({ years_min: 3, years_max: null }), '3 年以上');
+      expect('guessPlatform(美团链接) = meituan', d.guessPlatform('https://zhaopin.meituan.com/x'), 'meituan');
+
+      const failed = checks.filter((c) => !c.ok);
+      document.getElementById('summary').textContent = failed.length
+        ? `${checks.length} 项中 ${failed.length} 项失败（见红字）`
+        : `${checks.length} 项全部通过`;
+      document.getElementById('summary').className = failed.length ? 'fail' : 'ok';
+      const list = document.getElementById('results');
+      for (const check of checks) {
+        const li = document.createElement('li');
+        li.innerHTML = `<span class="${check.ok ? 'ok' : 'fail'}">${check.ok ? 'PASS' : 'FAIL'}</span> ${check.name} <span class="muted">${check.detail}</span>`;
+        list.appendChild(li);
+      }
+    </script>
+  </body>
+</html>

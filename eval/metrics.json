@@ -1,0 +1,219 @@
+{
+  "accuracy": {
+    "baseline": 0.5,
+    "ci95": [
+      0.7639,
+      0.9911
+    ],
+    "confusion": {
+      "fn": 0,
+      "fp": 1,
+      "tn": 9,
+      "tp": 10
+    },
+    "correct": 19,
+    "f1": 0.9524,
+    "precision": 0.9091,
+    "recall": 1.0,
+    "value": 0.95
+  },
+  "eval_version": "eval-v1.0.1",
+  "evidence_audit": {
+    "coverage_gaps": 0,
+    "hallucinated": 0,
+    "hallucination_rate": 0.0,
+    "passed": true,
+    "quotes_checked": 300
+  },
+  "gates": {
+    "accuracy_pass": true,
+    "evidence_pass": true,
+    "overall_pass": true,
+    "stability_pass": true
+  },
+  "label_balance": {
+    "match": 10,
+    "mismatch": 10
+  },
+  "mode": "offline",
+  "model": "baseline-v1",
+  "n": 20,
+  "rubric_version": "rubric-v1.0.0",
+  "stability": {
+    "dimension_p90_pct": {
+      "bonus": 0.0,
+      "experience": 0.0,
+      "hard_requirements": 0.0,
+      "keywords": 0.0,
+      "skills": 0.0
+    },
+    "passed": true,
+    "per_pair": [
+      {
+        "max": 83.4,
+        "mean": 83.4,
+        "min": 83.4,
+        "pair_id": "a01",
+        "range": 0.0,
+        "range_pct": 0.0
+      },
+      {
+        "max": 77.8,
+        "mean": 77.8,
+        "min": 77.8,
+        "pair_id": "a02",
+        "range": 0.0,
+        "range_pct": 0.0
+      },
+      {
+        "max": 39.2,
+        "mean": 39.2,
+        "min": 39.2,
+        "pair_id": "a03",
+        "range": 0.0,
+        "range_pct": 0.0
+      },
+      {
+        "max": 94.5,
+        "mean": 94.5,
+        "min": 94.5,
+        "pair_id": "a04",
+        "range": 0.0,
+        "range_pct": 0.0
+      },
+      {
+        "max": 50.0,
+        "mean": 50.0,
+        "min": 50.0,
+        "pair_id": "a05",
+        "range": 0.0,
+        "range_pct": 0.0
+      },
+      {
+        "max": 52.0,
+        "mean": 52.0,
+        "min": 52.0,
+        "pair_id": "a06",
+        "range": 0.0,
+        "range_pct": 0.0
+      },
+      {
+        "max": 80.0,
+        "mean": 80.0,
+        "min": 80.0,
+        "pair_id": "a07",
+        "range": 0.0,
+        "range_pct": 0.0
+      },
+      {
+        "max": 100.0,
+        "mean": 100.0,
+        "min": 100.0,
+        "pair_id": "a08",
+        "range": 0.0,
+        "range_pct": 0.0
+      },
+      {
+        "max": 37.0,
+        "mean": 37.0,
+        "min": 37.0,
+        "pair_id": "a09",
+        "range": 0.0,
+        "range_pct": 0.0
+      },
+      {
+        "max": 71.0,
+        "mean": 71.0,
+        "min": 71.0,
+        "pair_id": "a10",
+        "range": 0.0,
+        "range_pct": 0.0
+      },
+      {
+        "max": 100.0,
+        "mean": 100.0,
+        "min": 100.0,
+        "pair_id": "a11",
+        "range": 0.0,
+        "range_pct": 0.0
+      },
+      {
+        "max": 100.0,
+        "mean": 100.0,
+        "min": 100.0,
+        "pair_id": "a12",
+        "range": 0.0,
+        "range_pct": 0.0
+      },
+      {
+        "max": 100.0,
+        "mean": 100.0,
+        "min": 100.0,
+        "pair_id": "a13",
+        "range": 0.0,
+        "range_pct": 0.0
+      },
+      {
+        "max": 46.0,
+        "mean": 46.0,
+        "min": 46.0,
+        "pair_id": "a14",
+        "range": 0.0,
+        "range_pct": 0.0
+      },
+      {
+        "max": 75.0,
+        "mean": 75.0,
+        "min": 75.0,
+        "pair_id": "a15",
+        "range": 0.0,
+        "range_pct": 0.0
+      },
+      {
+        "max": 34.5,
+        "mean": 34.5,
+        "min": 34.5,
+        "pair_id": "a16",
+        "range": 0.0,
+        "range_pct": 0.0
+      },
+      {
+        "max": 46.0,
+        "mean": 46.0,
+        "min": 46.0,
+        "pair_id": "a17",
+        "range": 0.0,
+        "range_pct": 0.0
+      },
+      {
+        "max": 100.0,
+        "mean": 100.0,
+        "min": 100.0,
+        "pair_id": "a18",
+        "range": 0.0,
+        "range_pct": 0.0
+      },
+      {
+        "max": 100.0,
+        "mean": 100.0,
+        "min": 100.0,
+        "pair_id": "a19",
+        "range": 0.0,
+        "range_pct": 0.0
+      },
+      {
+        "max": 61.7,
+        "mean": 61.7,
+        "min": 61.7,
+        "pair_id": "a20",
+        "range": 0.0,
+        "range_pct": 0.0
+      }
+    ],
+    "runs": 3,
+    "total_max_range_pct": 0.0,
+    "total_p50_range_pct": 0.0,
+    "total_p90_range_pct": 0.0,
+    "verdict_agreement": 1.0
+  }
+}

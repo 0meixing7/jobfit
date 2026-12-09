@@ -1,0 +1,26 @@
+{
+  "name": "jobfit-web",
+  "private": true,
+  "version": "0.1.0",
+  "description": "JobFit 前端：JD 导入 → 匹配结果（5 分项 + 证据）→ 投递看板。契约 contract-v1.0.0，本机 Node 24.16.0",
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "^15.1.6",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.7",
+    "@types/react": "^19.0.7",
+    "@types/react-dom": "^19.0.3",
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

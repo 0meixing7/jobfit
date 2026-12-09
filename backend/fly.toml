@@ -1,0 +1,33 @@
+# JobFit 后端 —— Fly.io 部署配置（备用方案，首选 Railway）
+# 用法：cd jobfit/backend && fly launch --no-deploy && fly secrets set JOBFIT_LLM_API_KEY=... &&
+#       fly volumes create jobfit_data --size 1 && fly deploy
+# 注意：app 名要改成你自己账号下唯一的；不挂 volume 则 sqlite 重启丢数据（见 docs/deploy.md §6）
+
+app = "jobfit-api"
+primary_region = "sin"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  AUTH_MODE = "dev"
+  PORT = "8000"
+  JOBFIT_DATABASE_URL = "sqlite+pysqlite:////data/jobfit.db"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "10s"
+    method = "GET"
+    path = "/api/v1/openapi.json"
+
+[mounts]
+  source = "jobfit_data"
+  destination = "/data"

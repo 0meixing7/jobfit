@@ -1,0 +1,15 @@
+# deps / build
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# env（.env.example 入库）
+.env
+.env.local
+.env*.local
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db

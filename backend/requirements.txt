@@ -1,0 +1,13 @@
+# JobFit backend (W2 / t2) runtime dependencies.
+# 本机 D:\python_app\python 已装: fastapi 0.162 / pydantic 2.13 / SQLAlchemy 2.0 / httpx / uvicorn
+# 未装(需 pip install): pytest / python-dotenv  -> 见 README「测试」与「环境变量」两节
+fastapi>=0.110,<1.0
+pydantic>=2.6,<3.0
+SQLAlchemy>=2.0,<2.1
+uvicorn>=0.27,<1.0
+httpx>=0.27,<1.0
+# .env 支持（config.load_env_file 是软依赖：没装也能启动，只是不读 .env）
+python-dotenv>=1.0,<2.0
+
+# --- test only ---
+pytest>=8.0,<9.0
