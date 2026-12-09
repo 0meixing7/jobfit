@@ -135,7 +135,7 @@
 3. **CORS 已实测 200**，但只验证了 `http://localhost:3000` 一个 origin；用局域网 IP 打开页面时要补进 `JOBFIT_CORS_ORIGINS`。
 4. **前端 mock 残留**：mock 模式把数据写进 `localStorage['jobfit.mock.v1']`；切 real 前清一次，避免拿 mock 的 id 调真接口。
 5. **未提交任何 `.env`**：模板是 `env.example`；`jobfit/.gitignore` 已忽略 `.env*`、`*.db`、`node_modules`、`.next`。
-6. **rubric 版本双轨**：文档 `rubric-v1.1.0`，运行时仍是 `rubric-v1.0.0`（`backend/config.py`）——传 `v1.1.0` 会被 422 拒；传播清单见 `rubric.md` §7.1。
+6. **rubric 版本已统一**：运行时与文档同为 `rubric-v1.1.0`（2026-12-09 完成传播），接口可正常接收 `v1.1.0`；清单见 `rubric.md` §7.1。
 
 ---
 

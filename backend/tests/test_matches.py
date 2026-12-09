@@ -45,7 +45,7 @@ def test_post_match_returns_contract_shape_and_verified_evidence(client, session
     assert body["resume_id"] == resume.id
     assert body["rerun_of"] is None
     assert body["run_id"] == response.headers["X-Request-Id"]  # run.id == X-Request-Id
-    assert body["rubric_version"] == "rubric-v1.0.0"
+    assert body["rubric_version"] == "rubric-v1.1.0"
     assert body["prompt_version"] == "match-v1.0.0"
     assert body["input_hash"].startswith("sha256:")
     assert body["verdict"] == "match"
@@ -212,7 +212,7 @@ def test_post_match_unsupported_rubric_version_returns_422(client, session) -> N
 
     error = response.json()["error"]
     assert error["code"] == "VALIDATION_ERROR"
-    assert error["details"][0]["allowed"] == ["rubric-v1.0.0"]
+    assert error["details"][0]["allowed"] == ["rubric-v1.1.0"]
 
 
 def test_get_match_detail_matches_creation_payload(client, session) -> None:
@@ -376,7 +376,7 @@ def test_rerun_match_returns_new_match_pointing_at_original(client, session) -> 
 
     response = client.post(
         f"{MATCH_URL}/{original['id']}/rerun",
-        json={"rubric_version": "rubric-v1.0.0", "prompt_version": "match-v1.0.0"},
+        json={"rubric_version": "rubric-v1.1.0", "prompt_version": "match-v1.0.0"},
     )
     assert response.status_code == 201, response.text
 
@@ -384,7 +384,7 @@ def test_rerun_match_returns_new_match_pointing_at_original(client, session) -> 
     assert set(body) == MATCH_KEYS
     assert body["id"] != original["id"]
     assert body["rerun_of"] == original["id"]
-    assert body["rubric_version"] == "rubric-v1.0.0"
+    assert body["rubric_version"] == "rubric-v1.1.0"
     assert body["prompt_version"] == "match-v1.0.0"
     assert body["input_hash"] == original["input_hash"]  # 同输入的稳定性对比前提
     assert body["total_score"] == original["total_score"]  # 规则引擎确定性
@@ -418,4 +418,4 @@ def test_rerun_match_unsupported_rubric_version_returns_422(client, session) -> 
         json={"rubric_version": "rubric-v9.9.9"},
     )
     assert response.status_code == 422
-    assert response.json()["error"]["details"][0]["allowed"] == ["rubric-v1.0.0"]
+    assert response.json()["error"]["details"][0]["allowed"] == ["rubric-v1.1.0"]

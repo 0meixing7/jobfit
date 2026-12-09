@@ -54,7 +54,7 @@ CONTRACT_VERSION = "1.0.0"
 APP_VERSION = "0.1.0"
 
 # 版本号（写入 jds/matches，评测按版本隔离）
-RUBRIC_VERSION = "rubric-v1.0.0"
+RUBRIC_VERSION = "rubric-v1.1.0"
 JD_PROMPT_VERSION = "jd-extract-v1.0.0"
 MATCH_PROMPT_VERSION = "match-v1.0.0"
 

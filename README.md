@@ -32,7 +32,6 @@
 |---|---|
 | Supabase 登录 / 正式鉴权 | 仍是 `AUTH_MODE=dev` + `X-Dev-User`；JWT 分支未实现 |
 | 浏览器逐屏回归 | 窄屏 ≤420px、证据两栏折叠、拖拽换列未逐项回归（接口级已验证，页面级未逐屏点） |
-| `rubric` 版本传播 | 文档 `rubric-v1.1.0`，运行时仍是 `rubric-v1.0.0`（`backend/config.py`）→ 传 `v1.1.0` 会被 422 拒；清单见 [`docs/rubric.md`](./docs/rubric.md) §7.1 |
 | `--live` 真实模型评测 | 95% 是 **offline 确定性基线**，不是模型准确率；对外数字以 `--live` 为准 |
 | Postgres 实跑 | 只验证了 DDL 编译一致，未连真库跑过；`requirements.txt` 仍无 `psycopg` |
 

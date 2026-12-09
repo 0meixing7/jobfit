@@ -46,7 +46,7 @@ from pathlib import Path
 # ---------------------------------------------------------------------------
 
 EVAL_VERSION = "eval-v1.0.1"
-RUBRIC_VERSION = "rubric-v1.0.0"
+RUBRIC_VERSION = "rubric-v1.1.0"
 PROMPT_VERSION = "match-v1.0.0"
 BASELINE_VERSION = "baseline-v1"
 

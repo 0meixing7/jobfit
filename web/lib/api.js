@@ -144,7 +144,7 @@ export const api = {
     if (isMock) return mock.rerunMatch(id);
     return request(`/matches/${id}/rerun`, {
       method: 'POST',
-      body: { rubric_version: 'rubric-v1.0.0', prompt_version: 'match-v1.0.0' },
+      body: { rubric_version: 'rubric-v1.1.0', prompt_version: 'match-v1.0.0' },
     });
   },
 

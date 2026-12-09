@@ -123,7 +123,7 @@ export default function ImportPage() {
         jd_id: jd.id,
         resume_id: resumeId,
         strict_evidence: true,
-        rubric_version: 'rubric-v1.0.0',
+        rubric_version: 'rubric-v1.1.0',
       });
       router.push(`/matches/${created.id}`);
     } catch (err) {

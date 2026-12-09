@@ -1,6 +1,6 @@
 # JobFit 后端（W2 → W4）— FastAPI + SQLAlchemy，13 端点
 
-> 契约源：`jobfit/docs/contracts.md`（contract-v1.0.0）+ `jobfit/docs/rubric.md`（rubric-v1.0.0）。
+> 契约源：`jobfit/docs/contracts.md`（contract-v1.0.0）+ `jobfit/docs/rubric.md`（rubric-v1.1.0）。
 > 本目录**没有**改契约；所有偏差都写在 §9，需要 architect 裁定。
 
 ---

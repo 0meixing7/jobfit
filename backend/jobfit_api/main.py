@@ -87,7 +87,7 @@ def create_app(
         title="JobFit API",
         version=APP_VERSION,
         description=(
-            "AI 岗位匹配与投递工作台后端。契约 contract-v1.0.0 / rubric-v1.0.0。\n\n"
+            "AI 岗位匹配与投递工作台后端。契约 contract-v1.0.0 / rubric-v1.1.0。\n\n"
             "已实现端点：POST /jds、GET /jds、GET /jds/{id}、POST /jds/{id}/extract、"
             "POST /matches、GET /matches、GET /matches/{id}、POST /matches/{id}/rerun、"
             "GET /resumes、GET /resumes/{id}、POST /applications、"

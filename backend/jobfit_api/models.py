@@ -300,7 +300,7 @@ class MatchRow(Base):
     verification: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False)
 
     rubric_version: Mapped[str] = mapped_column(
-        Text, nullable=False, server_default="rubric-v1.0.0"
+        Text, nullable=False, server_default="rubric-v1.1.0"
     )
     prompt_version: Mapped[str] = mapped_column(
         Text, nullable=False, server_default="match-v1.0.0"

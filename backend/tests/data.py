@@ -466,7 +466,7 @@ def seed_match(
         resume_id=resume.id,
         model="test",
         prompt_version="match-v1.0.0",
-        rubric_version="rubric-v1.0.0",
+        rubric_version="rubric-v1.1.0",
         input_hash=unique_hash(),
         attempt=1,
     )
@@ -512,7 +512,7 @@ def seed_match(
             "evidence_complete": True,
             "dimensions_without_evidence": [],
         },
-        rubric_version="rubric-v1.0.0",
+        rubric_version="rubric-v1.1.0",
         prompt_version="match-v1.0.0",
         model="test",
         input_hash=unique_hash(),

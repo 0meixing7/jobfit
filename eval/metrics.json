@@ -38,7 +38,7 @@
   "mode": "offline",
   "model": "baseline-v1",
   "n": 20,
-  "rubric_version": "rubric-v1.0.0",
+  "rubric_version": "rubric-v1.1.0",
   "stability": {
     "dimension_p90_pct": {
       "bonus": 0.0,

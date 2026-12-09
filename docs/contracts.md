@@ -122,7 +122,7 @@ resumes 1 ──< applications    (application.resume_id)
 | `evidence` | jsonb | 否 | 数组，≥1 条 | §5.3，**每条分项都必须有证据** |
 | `gaps` | jsonb | 否 | 数组，可为 `[]` | 缺失项 / 未满足的硬性要求 |
 | `verification` | jsonb | 否 | | 证据校验统计 §5.4 |
-| `rubric_version` | text | 否 | 默认 `rubric-v1.0.0` | |
+| `rubric_version` | text | 否 | 默认 `rubric-v1.1.0` | |
 | `prompt_version` | text | 否 | 默认 `match-v1.0.0` | |
 | `model` | text | 否 | | 评分模型 |
 | `input_hash` | text | 否 | `sha256(owner+jd.content_hash+resume.content_hash+rubric_version+prompt_version)` | 可复跑比对 |
@@ -551,7 +551,7 @@ Idempotency-Key: 8b7a6c5d-4e3f-4021-9a8b-7c6d5e4f3a2b
   "jd_id": "9f1c4a7e-2b3d-4c55-8a90-1d2e3f4a5b6c",
   "resume_id": "5d6e7f80-9a1b-4c2d-8e3f-4a5b6c7d8e9f",
   "strict_evidence": true,
-  "rubric_version": "rubric-v1.0.0"
+  "rubric_version": "rubric-v1.1.0"
 }
 ```
 
@@ -643,7 +643,7 @@ Idempotency-Key: 8b7a6c5d-4e3f-4021-9a8b-7c6d5e4f3a2b
     "evidence_complete": true,
     "dimensions_without_evidence": []
   },
-  "rubric_version": "rubric-v1.0.0",
+  "rubric_version": "rubric-v1.1.0",
   "prompt_version": "match-v1.0.0",
   "model": "deepseek-chat",
   "input_hash": "sha256:9d8c7b6a5f4e3d2c1b0a9f8e7d6c5b4a39281706f5e4d3c2b1a09f8e7d6c5b4a",
@@ -694,7 +694,7 @@ GET /api/v1/matches?jd_id=9f1c4a7e-2b3d-4c55-8a90-1d2e3f4a5b6c&limit=10&offset=0
         "hard_requirements": { "weight": 0.2, "score": 100.0, "raw": {} },
         "bonus": { "weight": 0.05, "score": 50.0, "raw": {} }
       },
-      "rubric_version": "rubric-v1.0.0",
+      "rubric_version": "rubric-v1.1.0",
       "created_at": "2026-12-08T01:35:02Z",
       "rerun_of": null
     }
@@ -734,7 +734,7 @@ POST /api/v1/matches/c1d2e3f4-a5b6-4c7d-8e9f-0a1b2c3d4e5f/rerun
 ```
 
 ```json
-{ "rubric_version": "rubric-v1.0.0", "prompt_version": "match-v1.0.0" }
+{ "rubric_version": "rubric-v1.1.0", "prompt_version": "match-v1.0.0" }
 ```
 
 响应 `201`（只列关键字段，完整结构同 §3.10）：
@@ -879,7 +879,7 @@ GET /api/v1/runs/1f2e3d4c-5b6a-4978-8a9b-0c1d2e3f4a5b
   "status": "succeeded",
   "model": "deepseek-chat",
   "prompt_version": "match-v1.0.0",
-  "rubric_version": "rubric-v1.0.0",
+  "rubric_version": "rubric-v1.1.0",
   "input_hash": "sha256:9d8c7b6a5f4e3d2c1b0a9f8e7d6c5b4a39281706f5e4d3c2b1a09f8e7d6c5b4a",
   "attempt": 1,
   "latency_ms": 4120,
@@ -1204,6 +1204,7 @@ GET /api/v1/runs/1f2e3d4c-5b6a-4978-8a9b-0c1d2e3f4a5b
 |---|---|---|---|
 | `contract-v1.0.0` | 2026-12-08 | 首版：5 表、17 端点、抽取 schema、评分结构 | backend t2 / frontend t3 / eval t4 基线 |
 | `contract-v1.0.0`（补充） | 2026-12-08 | 对齐 `rubric-v1.1.0` 的 captain 裁定：① 领域相关度以 rubric 附录 B 矩阵为准（本期示例中的 `adjacent` 仅为算法演示）；② 新增 R-EV-8：命中 0 条、得分 0 的分项不计入 `dimensions_without_evidence`。**本文 §1.4 默认值与 §3.10/§3.13 示例仍写 `rubric-v1.0.0`**（与运行时一致），待 `docs/rubric.md` §7.1 传播清单执行完再统一改为 `rubric-v1.1.0` | backend 需按 R-EV-8 调整 `verification.dimensions_without_evidence` 口径（得分 0 不列）；其余不变 |
+| `contract-v1.1.0`（版本统一） | 2026-12-09 | rubric 版本传播执行完成：运行时 `RUBRIC_VERSION`、`matches.rubric_version` 默认值、前端请求体与 mock、`eval/run_eval.py` 与 20 条标注、`db/schema.sql`、本文 §1.4/§3.10/§3.13 示例统一为 `rubric-v1.1.0`；`eval/` 数字已按新版本重跑 | 跨版本数字不可比较 |
 | `contract-v1.0.0`（字段同步 t16） | 2026-12-08 | 按实现收口：§3.1 补实现状态 13/17 与查询参数纠正；§3.4 列表项补到 **12 字段**（+`employment_type`/`years_max`/`education_min`）；§3.11 摘要补到 **10 字段**（+`subscores`/`rerun_of`，明确不含 `evidence`/`gaps`/`verification`） | 向后兼容的字段补充，契约主版本不变；frontend 列表/筛选与 mock fixtures 以此为准 |
 
 变更流程：提议（issue/消息给 architect）→ 改本文档 + `db/schema.sql` → 升 `contract-vX.Y.Z` → 通知 backend/frontend/eval。**冻结期内不允许只改代码不改文档。**

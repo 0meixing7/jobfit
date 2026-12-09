@@ -46,7 +46,7 @@ export default function HomePage() {
         <h1>JobFit — AI 岗位匹配与投递工作台</h1>
         <p className="muted">
           三条主流程：导入 JD → 匹配结果（分数必须有原文证据）→ 投递看板。契约{' '}
-          <code>contract-v{CONTRACT_VERSION}</code>，评分口径 <code>rubric-v1.0.0</code>。
+          <code>contract-v{CONTRACT_VERSION}</code>，评分口径 <code>rubric-v1.1.0</code>。
         </p>
         <div className="row">
           <Link href="/import">

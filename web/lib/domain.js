@@ -1,7 +1,7 @@
 /**
  * JobFit 纯逻辑层（无框架 / 无 DOM / 无 fetish 依赖）。
  *
- * 契约来源：`docs/contracts.md` contract-v1.0.0、`docs/rubric.md` rubric-v1.0.0。
+ * 契约来源：`docs/contracts.md` contract-v1.0.0、`docs/rubric.md` rubric-v1.1.0。
  * 刻意写成纯 JavaScript（类型走 JSDoc），好处有两条：
  *   1. Next.js 页面（TSX）与无构建的浏览器冒烟夹具都能直接 import 同一份实现；
  *   2. 可以在没有 Node 的环境里把本文件粘进浏览器 REPL 跑断言。

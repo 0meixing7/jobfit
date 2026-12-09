@@ -1,6 +1,6 @@
 # 评测口径（准确率 + 重跑稳定性）
 
-> 版本 `eval-v1.0.0` ｜ 对齐文档：[`docs/rubric.md`](../docs/rubric.md)（`rubric-v1.0.0`）、[`docs/contracts.md`](../docs/contracts.md)（`contract-v1.0.0`）
+> 版本 `eval-v1.0.0` ｜ 对齐文档：[`docs/rubric.md`](../docs/rubric.md)（`rubric-v1.1.0`）、[`docs/contracts.md`](../docs/contracts.md)（`contract-v1.0.0`）
 > 本文回答两件事：**准确率怎么算**、**「同一输入重跑 3 次、总分波动 <5%」怎么判定**。所有数字必须能由 `eval/run_eval.py` 复跑得到。
 
 ---
@@ -17,7 +17,7 @@
 
 1. **JD 侧是真实公开发布的职位**：来自美团、滴滴、腾讯云智、华夏基金、淘天、百度昆仑芯、好未来、Naraku/Nagarro、天孚通信、梧桐港、牛角科技等招聘页面，`source_url` 可回溯。每条的 `raw_text` 是**页面可见文本的逐字节选**（部分页面 JS 渲染，只取到可见片段），不是完整 JD。
 2. **简历侧**：`r1` 取自本工作区真实简历的技术事实（已去标识化）；`r2`–`r6` 是**去标识化的合成画像**（Java 后端 / 数据分析 / 前端 / 大模型算法 / 商务运营），只保留岗位族与技术事实，不含任何真实个人信息。
-3. **标注**：由 architect 按 `rubric-v1.0.0` 的规则逐条判定，每条都写了 `label_reason`、`decisive_dimension`，并给出 `jd.excerpt` 与 `resume.quote` 作为锚点。**尚未经第二位人工独立复核** → 对外发布数字前必须做一次人工抽检（见 §7）。在这之前，报告里的准确率只能标注为「单标注员、未复核」。
+3. **标注**：由 architect 按 `rubric-v1.1.0` 的规则逐条判定，每条都写了 `label_reason`、`decisive_dimension`，并给出 `jd.excerpt` 与 `resume.quote` 作为锚点。**尚未经第二位人工独立复核** → 对外发布数字前必须做一次人工抽检（见 §7）。在这之前，报告里的准确率只能标注为「单标注员、未复核」。
 4. 20 条中 `match` / `mismatch` 各 10 条（平衡），其中 4 条是**对抗样本**：技能方向很对但年限或背景门槛不满足（`a01`↔`a03` 同简历不同 JD、`a07` partial 边界、`a20` 大厂门槛），专门用来测 rubric 的封顶规则是否真的生效。
 
 字段最小约定（缺字段视为数据集损坏，脚本必须报错而不是静默跳过）：
@@ -178,7 +178,7 @@ python eval/run_eval.py \
 ```json
 {
   "eval_version": "eval-v1.0.0",
-  "rubric_version": "rubric-v1.0.0",
+  "rubric_version": "rubric-v1.1.0",
   "model": "deepseek-chat",
   "n": 20,
   "label_balance": { "match": 10, "mismatch": 10 },

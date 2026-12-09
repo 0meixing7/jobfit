@@ -199,7 +199,7 @@ create table if not exists matches (
   gaps            jsonb not null default '[]'::jsonb,
   verification    jsonb not null,
 
-  rubric_version  text not null default 'rubric-v1.0.0',
+  rubric_version  text not null default 'rubric-v1.1.0',
   prompt_version  text not null default 'match-v1.0.0',
   model           text not null,
   input_hash      text not null,
