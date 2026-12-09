@@ -704,14 +704,14 @@ def run_live(dataset, runs, base_url, token):
                 "title": jd.get("title"),
                 "source_url": jd.get("source_url"),
                 "source_platform": jd.get("source_platform"),
-                "extract": False,
+                "extract": True,
             }
             _, resp = http_json("POST", base_url + "/jds", payload, token=token)
             jd_ids[jd["jd_id"]] = resp.get("id") or resp.get("jd_id")
         rs = ds["resume"]
         if rs["resume_id"] not in resume_ids:
             payload = {"name": rs.get("label") or rs["resume_id"],
-                       "raw_text": ds["resume_text"], "extract": False}
+                       "raw_text": ds["resume_text"], "extract": True}
             _, resp = http_json("POST", base_url + "/resumes", payload, token=token)
             resume_ids[rs["resume_id"]] = resp.get("id") or resp.get("resume_id")
 

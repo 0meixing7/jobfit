@@ -90,7 +90,7 @@ def create_app(
             "AI 岗位匹配与投递工作台后端。契约 contract-v1.0.0 / rubric-v1.1.0。\n\n"
             "已实现端点：POST /jds、GET /jds、GET /jds/{id}、POST /jds/{id}/extract、"
             "POST /matches、GET /matches、GET /matches/{id}、POST /matches/{id}/rerun、"
-            "GET /resumes、GET /resumes/{id}、POST /applications、"
+            "GET /resumes、GET /resumes/{id}、POST /resumes、GET /health、POST /applications、"
             "GET /applications、PATCH /applications/{id}"
         ),
         docs_url=f"{API_PREFIX}/docs",
@@ -102,6 +102,18 @@ def create_app(
     app.state.engine = engine
     app.state.sessionmaker = sessionmaker
     app.state.llm = llm or build_llm(settings)
+
+    @app.get(
+        f"{API_PREFIX}/health",
+        tags=["meta"],
+        summary="健康检查（部署探活 / 评测前置检查）",
+    )
+    def health() -> dict:
+        return {
+            "status": "ok",
+            "version": APP_VERSION,
+            "contract_version": CONTRACT_VERSION,
+        }
 
     # --- W4 集成（t5）：浏览器跨域 ---
     # 前端 NEXT_PUBLIC_API_MODE=real 时是浏览器直连 8000，没有 BFF 代理，

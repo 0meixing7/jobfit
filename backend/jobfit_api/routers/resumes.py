@@ -7,7 +7,7 @@
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Query, Request
 from sqlalchemy.orm import Session
 
 from jobfit_api.config import PAGE_DEFAULT_LIMIT, PAGE_MAX_LIMIT
@@ -15,7 +15,8 @@ from jobfit_api.deps import get_owner_id, get_session
 from jobfit_api.models import ResumeRow
 from jobfit_api.presenters import resume_list_item, resume_response
 from jobfit_api.repo import count_scoped, get_owned, select_owned
-from jobfit_api.schemas import ResumeDetail, ResumeListResponse
+from jobfit_api.schemas import ResumeCreateRequest, ResumeDetail, ResumeListResponse
+from jobfit_api.services.resume_import import import_resume
 
 router = APIRouter(tags=["resumes"])
 
@@ -70,3 +71,26 @@ def get_resume(
         session, ResumeRow, resume_id, owner_id, message="简历不存在或无权访问"
     )
     return resume_response(row)
+
+
+@router.post(
+    "/resumes",
+    status_code=201,
+    response_model=ResumeDetail,
+    summary="导入简历（存原文 + 同步结构化抽取）",
+)
+def post_resume(
+    payload: ResumeCreateRequest,
+    request: Request,
+    owner_id: str = Depends(get_owner_id),
+    session: Session = Depends(get_session),
+) -> dict:
+    result = import_resume(
+        session,
+        owner_id=owner_id,
+        raw_text=payload.raw_text,
+        name=payload.name,
+        extract=payload.extract,
+        llm=request.app.state.llm,
+    )
+    return resume_response(result.row)

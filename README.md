@@ -24,7 +24,8 @@
 | CORS | 预检 → **200**，`access-control-allow-origin: http://localhost:3000` |
 | 线上部署 | Vercel 已部署：<https://jobfit-web-azure.vercel.app>（mock 数据源，不连后端） |
 | GitHub 仓库 | 已公开：<https://github.com/0meixing7/jobfit>（`main` 分支） |
-| 内部评测 | 20 条标注 **19/20 = 95.0%**，Wilson CI [76.4%, 99.1%]，重跑波动 **0.00%**，虚引 **0**（口径见 §6，**不是模型准确率**） |
+| 内部评测（offline） | 20 条标注 **19/20 = 95.0%**，Wilson CI [76.4%, 99.1%]，重跑波动 **0.00%**，虚引 **0**（口径见 §6.1） |
+| 真实模型评测（`--live`） | 20 对 × 3 轮 → **15/20 = 75.0%**，precision 100% / recall 50%，虚引 9/507（见 §6.2） |
 
 ### 尚未完成
 
@@ -32,7 +33,7 @@
 |---|---|
 | Supabase 登录 / 正式鉴权 | 仍是 `AUTH_MODE=dev` + `X-Dev-User`；JWT 分支未实现 |
 | 浏览器逐屏回归 | 窄屏 ≤420px、证据两栏折叠、拖拽换列未逐项回归（接口级已验证，页面级未逐屏点） |
-| `--live` 真实模型评测 | 95% 是 **offline 确定性基线**，不是模型准确率；对外数字以 `--live` 为准 |
+| 真实模型证据门禁 | `--live` 虚引 **9/507（1.78%）**，evidence 门禁未过；待收紧抽取 prompt 或默认严格模式 |
 | Postgres 实跑 | 只验证了 DDL 编译一致，未连真库跑过；`requirements.txt` 仍无 `psycopg` |
 
 ## 1. 架构
@@ -163,9 +164,11 @@ jobfit/
 契约里**未实现 4 个**（前端不用、不堵主流程）：`GET /health`（健康检查用 `/api/v1/openapi.json`）、`DELETE /jds/{id}`、`POST /resumes`（简历由 seed 脚本写入）、`GET /runs/{id}`。
 列表字段口径：`GET /jds` 列表项 **12 字段**、`GET /matches` 摘要 **10 字段**（含 `subscores`/`rerun_of`，不含 `evidence`/`gaps`/`verification`）——详见 [`docs/contracts.md`](./docs/contracts.md) §3.4/§3.11。
 
-## 6. 评测数字（内部评测 / offline 确定性基线，**不是模型准确率**）
+## 6. 评测数字（6.1 offline 基线 / 6.2 真实模型 `--live`）
 
-来源：`python eval/run_eval.py --offline --runs 3`（2026-12-08，baseline-v1，20 条人工标注：match 10 / mismatch 10）。
+### 6.1 offline 确定性基线（**不是模型准确率**）
+
+来源：`python eval/run_eval.py --offline --runs 3`（baseline-v1，20 条人工标注：match 10 / mismatch 10）。
 
 | 指标 | 值 |
 |---|---|
@@ -183,12 +186,32 @@ jobfit/
 3. 标注为**单标注员、未经第二人复核**；对外发布前须完成 `eval/report.md` §9 的 6 条人工抽检。
 4. `rubric-v1.1.0` 的两条裁定（矩阵为准、零分豁免）落地后需**全量重跑**；跨版本数字禁止比较。
 
+### 6.2 真实模型（`--live`，2026-12-09）
+
+`python eval/run_eval.py --live --base-url http://127.0.0.1:8000/api/v1 --runs 3`：真实 DeepSeek 抽取 + 规则引擎打分，20 对 × 3 轮。
+
+| 指标 | 值 |
+|---|---|
+| 准确率 | **15/20 = 75.0%**，Wilson 95% CI [53.1%, 88.8%] |
+| 混淆矩阵 | TP = 5 ｜ FP = 0 ｜ TN = 10 ｜ FN = 5 |
+| precision / recall | **100.0% / 50.0%** |
+| 稳定性 | total 波动 **0.00%**，verdict 一致率 20/20 |
+| 证据审计 | 507 条引文，**虚引 9 条（1.78%）**，分项覆盖缺口 30 |
+| 门禁 | accuracy ✗ ｜ stability ✓ ｜ evidence ✗ |
+
+**怎么读这组数字**（比数字本身重要）：
+
+1. **precision 100% / recall 50%**：从不说「匹配」而实际不匹配，但漏掉一半真匹配——偏保守。根因是硬性要求拿不到证据时按不满足处理。
+2. **虚引 1.78%**：真实模型引文约 1.8% 不是原文逐字子串；闸门标成 `verified=false` 而非静默信任，这正是证据校验存在的意义。
+3. **offline 95% → live 75%**：规则骨架与自编标注的「自洽性」不等于模型能力，对外只应引用 `--live` 数字。
+4. **evidence 门禁未过**是当前最该修的一项（见 §7 第 4 条）。
+
 ## 7. 已知限制
 
-1. **无线上部署**：只有配置，没有已部署实例；也**没有可点击的公网链接**。
+1. **线上 Demo 国内直连超时**：已部署 Vercel（`https://jobfit-web-azure.vercel.app`），但 `*.vercel.app` 在国内多被 DNS 污染/阻断。
 2. **`AUTH_MODE=dev` 无真实鉴权**：任何人带 `X-Dev-User` 即读写该用户数据；Supabase JWT 未实现。
 3. **SQLite 非持久**：容器重启即丢；切 Postgres 前要 `pip install "psycopg[binary]"` 并补 `dialect-diff.md` §5 的 FK/索引 SQL。
-4. **rubric 版本双轨**：文档 v1.1.0 / 运行时 v1.0.0（见 §0 未做表与 `rubric.md` §7.1）。
+4. **真实模型证据门禁未过**：`--live` 虚引 9/507（1.78%），待收紧抽取 prompt 或默认严格模式。
 5. **抽取依赖模型质量**：无 key 时导入返回 502（不返回假数据）；评分不依赖模型，可先种数据演示。
 6. **rubric 权重是先验拍定**（0.35/0.25/0.15/0.20/0.05），未用数据调过。
 7. **页面级回归未做**：窄屏、证据折叠、拖拽换列等交互未逐屏验证。
@@ -198,7 +221,7 @@ jobfit/
 | 文档 | 内容 | 负责人 | 版本 |
 |---|---|---|---|
 | [`docs/contracts.md`](./docs/contracts.md) | 数据模型 / API / 抽取 Schema / 评分结构（含 13/17 实现状态） | architect | `contract-v1.0.0`（t16 字段同步） |
-| [`docs/rubric.md`](./docs/rubric.md) | 5 分项权重与规则、阈值、证据义务、§7.1 版本传播清单 | architect | `rubric-v1.1.0`（运行时仍 v1.0.0） |
+| [`docs/rubric.md`](./docs/rubric.md) | 5 分项权重与规则、阈值、证据义务、§7.1 版本传播清单 | architect | `rubric-v1.1.0`（运行时已统一） |
 | [`docs/dialect-diff.md`](./docs/dialect-diff.md) | schema.sql ↔ 模型 14 条差异 + PG 补丁 SQL | architect | `dialect-v1.0.0` |
 | [`docs/integration.md`](./docs/integration.md) | 联调记录 13/13、CORS、验收结果、排障 | architect | `integration-v2.0.0` |
 | [`docs/local-run.md`](./docs/local-run.md) | 本地运行手册（已验证） | architect | — |

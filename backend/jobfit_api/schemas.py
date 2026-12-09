@@ -47,6 +47,16 @@ class JDCreateRequest(BaseModel):
     extract: bool = True
 
 
+class ResumeCreateRequest(BaseModel):
+    """contract §3.8 POST /resumes。"""
+
+    model_config = ConfigDict(extra="forbid")
+
+    name: str | None = Field(default=None, max_length=120)
+    raw_text: str = Field(min_length=1)
+    extract: bool = True
+
+
 class MatchCreateRequest(BaseModel):
     """contract §3.10 POST /matches。"""
 

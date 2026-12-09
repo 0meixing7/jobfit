@@ -119,6 +119,22 @@ def get_match(
     )
 
 
+def _original_strict(session: Session, original: MatchRow) -> bool:
+    """重跑继承原匹配的 strict_evidence（缺省 True）。
+
+    首次匹配若以 strict_evidence=False 创建，重跑不能悄悄变严格——
+    否则「重跑」会比原结果更容易 422，既不合理也让稳定性评测失真。
+    """
+
+    if not original.run_id:
+        return True
+    run = session.get(RunRow, original.run_id)
+    if run is None or not isinstance(run.payload, dict):
+        return True
+    value = run.payload.get("strict_evidence")
+    return True if value is None else bool(value)
+
+
 def _rerun_of_map(
     session: Session, owner_id: str, rows: list[MatchRow]
 ) -> dict[str, str | None]:
@@ -243,7 +259,7 @@ def rerun_match(
         request_id=get_request_id(request),
         jd=jd,
         resume=resume,
-        strict_evidence=True,
+        strict_evidence=_original_strict(session, original),
         rubric_version=payload.rubric_version,
         prompt_version=payload.prompt_version or MATCH_PROMPT_VERSION,
         # 明确指向被重跑的那条（不能因为后来又有更新的 match 而漂移）
