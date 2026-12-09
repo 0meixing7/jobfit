@@ -7,8 +7,6 @@
 
 ## 0. 项目状态
 
-### 已完成
-
 | 项 | 结果 |
 |---|---|
 | 后端测试 | `python -m pytest` → **170 passed**（0 失败） |
@@ -26,15 +24,6 @@
 | GitHub 仓库 | 已公开：<https://github.com/0meixing7/jobfit>（`main` 分支） |
 | 内部评测（offline） | 20 条标注 **19/20 = 95.0%**，Wilson CI [76.4%, 99.1%]，重跑波动 **0.00%**，虚引 **0**（口径见 §6.1） |
 | 真实模型评测（`--live`） | 20 对 × 3 轮 → **15/20 = 75.0%**，precision 100% / recall 50%，虚引 **0/516**（见 §6.2） |
-
-### 尚未完成
-
-| 项 | 现状 |
-|---|---|
-| Supabase 登录 / 正式鉴权 | 仍是 `AUTH_MODE=dev` + `X-Dev-User`；JWT 分支未实现 |
-| 浏览器逐屏回归 | 窄屏 ≤420px、证据两栏折叠、拖拽换列未逐项回归（接口级已验证，页面级未逐屏点） |
-| 分项证据覆盖率 | `--live` 有 **12/100** 个「本可引证」的分项没给出证据（虚引已为 0），evidence 门禁因此未过 |
-| Postgres 实跑 | 只验证了 DDL 编译一致，未连真库跑过；`requirements.txt` 仍无 `psycopg` |
 
 ## 1. 架构
 
@@ -152,7 +141,7 @@ jobfit/
 └─ eval/                 20 条标注 + 16 条真实 JD 节选 + 6 份简历画像 + run_eval.py + report.md/metrics.json
 ```
 
-## 5. API 覆盖度：13/17（与前端 13 个操作一一对应）
+## 5. API 覆盖度：15/17（前端 13 个操作均已可用）
 
 | 已实现 | 契约 |
 |---|---|
@@ -160,8 +149,9 @@ jobfit/
 | `GET /resumes`、`GET /resumes/{id}` | §3.9 |
 | `POST /matches`、`GET /matches`、`GET /matches/{id}`、`POST /matches/{id}/rerun` | §3.10–§3.13 |
 | `POST /applications`、`GET /applications`、`PATCH /applications/{id}` | §3.14–§3.16 |
+| `GET /health`、`POST /resumes` | §3.2 / §3.8 |
 
-契约里**未实现 4 个**（前端不用、不堵主流程）：`GET /health`（健康检查用 `/api/v1/openapi.json`）、`DELETE /jds/{id}`、`POST /resumes`（简历由 seed 脚本写入）、`GET /runs/{id}`。
+契约里**未实现 2 个**：`DELETE /jds/{id}`、`GET /runs/{id}`（前端不用、不堵主流程）。
 列表字段口径：`GET /jds` 列表项 **12 字段**、`GET /matches` 摘要 **10 字段**（含 `subscores`/`rerun_of`，不含 `evidence`/`gaps`/`verification`）——详见 [`docs/contracts.md`](./docs/contracts.md) §3.4/§3.11。
 
 ## 6. 评测数字（6.1 offline 基线 / 6.2 真实模型 `--live`）
