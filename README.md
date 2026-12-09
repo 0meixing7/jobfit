@@ -2,10 +2,12 @@
 
 > 一条 JD + 一份简历 → **带原文证据的匹配分**（5 分项）→ 投递看板。
 > Next.js 15（App Router）· FastAPI · SQLAlchemy 2.0（运行 SQLite / 目标 Postgres+Supabase）· 确定性评分引擎 + 可选 DeepSeek 抽取。
+>
+> **仓库**：<https://github.com/0meixing7/jobfit>　｜　**在线 Demo**：未部署（Vercel 零配置，见 §3.5）
 
 ## 0. 状态：已验证 / 未做（先把这段读完）
 
-### 已验证（captain 在可用 shell 环境执行，均为真实输出）
+### 已验证（本地实测，均为真实输出）
 
 | 项 | 结果 |
 |---|---|
@@ -26,7 +28,8 @@
 
 | 项 | 现状 |
 |---|---|
-| 部署 / 线上链接 | **未部署**，**没有任何线上 URL**；配置就位，步骤见 [`docs/deploy.md`](./docs/deploy.md) |
+| GitHub 仓库 | **已公开**：<https://github.com/0meixing7/jobfit>（`main` 分支） |
+| 部署 / 线上链接 | **未部署**，暂无线上 URL；Vercel mock 零配置见 §3.5，接真后端见 [`docs/deploy.md`](./docs/deploy.md) |
 | Supabase 登录 / 正式鉴权 | 仍是 `AUTH_MODE=dev` + `X-Dev-User`；JWT 分支未实现 |
 | 浏览器逐屏回归 | 窄屏 ≤420px、证据两栏折叠、拖拽换列未逐项回归（接口级已验证，页面级未逐屏点） |
 | `rubric` 版本传播 | 文档 `rubric-v1.1.0`，运行时仍是 `rubric-v1.0.0`（`backend/config.py`）→ 传 `v1.1.0` 会被 422 拒；清单见 [`docs/rubric.md`](./docs/rubric.md) §7.1 |
@@ -115,7 +118,7 @@ python eval/run_eval.py --live --base-url http://127.0.0.1:8000/api/v1 --runs 3 
 2. `NEXT_PUBLIC_*` 是**构建期内联**：本地改完重启 `npm run dev`；Vercel 改完必须 **Redeploy**。
 3. `NEXT_PUBLIC_DEV_USER` 与后端 `DEV_USER_ID` **必须一致**，否则页面能开但列表/看板全空。
 
-已验证的本地闭环（接口级，captain 实测）：`POST /jds` 201（真 key）→ `POST /matches` 201（96.5 / 51.6，11 条证据全 verified）→ `GET /matches/{id}` 200 → `GET /applications` 200；无 key 时用 `seed_demo.py` 的 fixture JD 也能 201。
+已验证的本地闭环（接口级，本地实测）：`POST /jds` 201（真 key）→ `POST /matches` 201（96.5 / 51.6，11 条证据全 verified）→ `GET /matches/{id}` 200 → `GET /applications` 200；无 key 时用 `seed_demo.py` 的 fixture JD 也能 201。
 
 ## 3.5 在线 Demo（mock 模式部署，零配置）
 
@@ -123,7 +126,7 @@ python eval/run_eval.py --live --base-url http://127.0.0.1:8000/api/v1 --runs 3 
 
 Vercel 零配置即可部署（`NEXT_PUBLIC_API_MODE` 缺省即 `mock`）：
 
-1. 先把本仓库推到 GitHub（仓库根 = `jobfit/`）
+1. 仓库已公开在 GitHub：<https://github.com/0meixing7/jobfit>（仓库根 = `jobfit/`）
 2. Vercel → Import Project → 选该仓库 → **Root Directory 设为 `web`** → Framework 自动识别 Next.js
 3. 环境变量：**一个都不用填**（如需显式声明，填 `NEXT_PUBLIC_API_MODE=mock`）
 4. Deploy → 得到 `https://<project>.vercel.app`
