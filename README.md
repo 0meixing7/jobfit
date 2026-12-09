@@ -3,11 +3,11 @@
 > 一条 JD + 一份简历 → **带原文证据的匹配分**（5 分项）→ 投递看板。
 > Next.js 15（App Router）· FastAPI · SQLAlchemy 2.0（运行 SQLite / 目标 Postgres+Supabase）· 确定性评分引擎 + 可选 DeepSeek 抽取。
 >
-> **仓库**：<https://github.com/0meixing7/jobfit>　｜　**在线 Demo**：未部署（Vercel 零配置，见 §3.5）
+> **仓库**：<https://github.com/0meixing7/jobfit>　｜　**在线 Demo**：<https://jobfit-web-azure.vercel.app>（Vercel，国内直连可能超时）
 
-## 0. 状态：已验证 / 未做（先把这段读完）
+## 0. 项目状态
 
-### 已验证（本地实测，均为真实输出）
+### 已完成
 
 | 项 | 结果 |
 |---|---|
@@ -22,18 +22,18 @@
 | 抽取幂等 | `POST /jds/{id}/extract` 不带 body → **200**（已成功过则直接返回，不重复烧模型额度） |
 | 无模型演示 | `seed_demo.py` 后**不需要模型调用**即可 `POST /matches` → **201**（种了一份 `succeeded` 的 fixture JD） |
 | CORS | 预检 → **200**，`access-control-allow-origin: http://localhost:3000` |
+| 线上部署 | Vercel 已部署：<https://jobfit-web-azure.vercel.app>（mock 数据源，不连后端） |
+| GitHub 仓库 | 已公开：<https://github.com/0meixing7/jobfit>（`main` 分支） |
 | 内部评测 | 20 条标注 **19/20 = 95.0%**，Wilson CI [76.4%, 99.1%]，重跑波动 **0.00%**，虚引 **0**（口径见 §6，**不是模型准确率**） |
 
-### 未做（不得当成已完成）
+### 尚未完成
 
 | 项 | 现状 |
 |---|---|
-| GitHub 仓库 | **已公开**：<https://github.com/0meixing7/jobfit>（`main` 分支） |
-| 部署 / 线上链接 | **未部署**，暂无线上 URL；Vercel mock 零配置见 §3.5，接真后端见 [`docs/deploy.md`](./docs/deploy.md) |
 | Supabase 登录 / 正式鉴权 | 仍是 `AUTH_MODE=dev` + `X-Dev-User`；JWT 分支未实现 |
 | 浏览器逐屏回归 | 窄屏 ≤420px、证据两栏折叠、拖拽换列未逐项回归（接口级已验证，页面级未逐屏点） |
 | `rubric` 版本传播 | 文档 `rubric-v1.1.0`，运行时仍是 `rubric-v1.0.0`（`backend/config.py`）→ 传 `v1.1.0` 会被 422 拒；清单见 [`docs/rubric.md`](./docs/rubric.md) §7.1 |
-| `--live` 真实模型评测 | 95% 是 **offline 确定性基线**，不是模型准确率；对外数字必须 `--live` 重跑 |
+| `--live` 真实模型评测 | 95% 是 **offline 确定性基线**，不是模型准确率；对外数字以 `--live` 为准 |
 | Postgres 实跑 | 只验证了 DDL 编译一致，未连真库跑过；`requirements.txt` 仍无 `psycopg` |
 
 ## 1. 架构
@@ -114,9 +114,9 @@ python eval/run_eval.py --live --base-url http://127.0.0.1:8000/api/v1 --runs 3 
 
 三条硬事实（踩过才知道）：
 
-1. **后端改了代码必须重启进程**，新端点/新字段才会生效——前端会先拿到 **404**，看着像"没接上"，其实是旧进程。用 `--reload` 启动的会自动重载。
-2. `NEXT_PUBLIC_*` 是**构建期内联**：本地改完重启 `npm run dev`；Vercel 改完必须 **Redeploy**。
-3. `NEXT_PUBLIC_DEV_USER` 与后端 `DEV_USER_ID` **必须一致**，否则页面能开但列表/看板全空。
+1. **后端改了代码需要重启进程**，新端点/新字段才会生效——前端会先拿到 **404**，看着像"没接上"，其实是旧进程。用 `--reload` 启动的会自动重载。
+2. `NEXT_PUBLIC_*` 是**构建期内联**：本地改完重启 `npm run dev`；Vercel 改完需要 **Redeploy**。
+3. `NEXT_PUBLIC_DEV_USER` 与后端 `DEV_USER_ID` **需一致**，否则页面能开但列表/看板全空。
 
 已验证的本地闭环（接口级，本地实测）：`POST /jds` 201（真 key）→ `POST /matches` 201（96.5 / 51.6，11 条证据全 verified）→ `GET /matches/{id}` 200 → `GET /applications` 200；无 key 时用 `seed_demo.py` 的 fixture JD 也能 201。
 
@@ -177,7 +177,7 @@ jobfit/
 | 稳定性（同输入重跑 3 次） | total 波动 P50 **0.00%** / P90 **0.00%** / max **0.00%**；verdict 一致率 20/20 |
 | 证据审计 | 300 条引文逐字校验，虚引 **0** 条（0.00%），分项覆盖缺口 **0** |
 
-**四条限定必须一起读**（原文见 `eval/report.md` §1/§8）：
+**四条限定**（原文见 `eval/report.md` §1/§8）：
 
 1. 这是 **offline 确定性基线**，不含 LLM 采样，波动恒为 0——只证明**评测管线可复跑**，不代表线上模型稳定性。
 2. 基线词表与这 20 条样本**同源**，95% 应视为规则基线的**上限估计**，不能外推新岗位。
